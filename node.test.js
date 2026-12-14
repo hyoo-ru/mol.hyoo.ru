@@ -31042,6 +31042,8 @@ var $;
                         const bind = over.kids[0];
                         if (bind.type === '=>')
                             continue;
+                        if ($mol_view_tree2_class_match(bind))
+                            return this.$mol_fail(err `Sub component must be named at ${bind.span}, use ${over.type} <= Name ${bind.type}`);
                         const over_name = name_of.call(this, over);
                         const body = [
                             args_of.call(this, over),
@@ -85157,6 +85159,17 @@ sub
 						b! 1
 				`);
             }, 'Required prop like some*? at `.view.tree#3:7/2`');
+        },
+        'simple throw if unnamed sub component in override'($) {
+            $mol_assert_fail(() => {
+                $mol_view_tree2_to_js_test_run(`
+					Foo $mol_object
+						Bar $mol_object
+							baz $mol_object
+				`);
+            }, `Sub component must be named at \`.view.tree#4:12/11\`, use \`baz\` <= Name \`$mol_object\`
+$mol_object
+.view.tree#3:11/11 at .view.tree#3:7/3`);
         },
         'simple two classes'($) {
             const _foo = $mol_view_tree2_to_js_test_ex_simple_two_classes_foo;
