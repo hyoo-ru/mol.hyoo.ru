@@ -1,6 +1,6 @@
 {
   "name": "hyoo_mol",
-  "version": "0.0.1",
+  "version": "0.0.20261221162418",
   "exports": {
     "node": {
       "import": "./node.mjs",
@@ -14,6 +14,12 @@
   "module": "./web.mjs",
   "browser": "./web.js",
   "types": "./web.d.ts",
+  "dependencies": {
+    "autoinstall": "*",
+    "jsdom": "*",
+    "fake-indexeddb": "*",
+    "web-audio-api": "*"
+  },
   "keywords": [
     "$hyoo_mol",
     "$hyoo",
@@ -878,11 +884,5 @@
     "$mol_password_demo",
     "$mol_lights_demo",
     "$mol_locale_demo"
-  ],
-  "dependencies": {
-    "autoinstall": "*",
-    "jsdom": "*",
-    "fake-indexeddb": "*",
-    "web-audio-api": "*"
-  }
+  ]
 }
