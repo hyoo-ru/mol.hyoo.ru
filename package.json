@@ -1,6 +1,6 @@
 {
   "name": "hyoo_mol",
-  "version": "0.0.20261231150827",
+  "version": "0.0.20270101152739",
   "exports": {
     "node": {
       "import": "./node.mjs",
